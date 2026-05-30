@@ -1,0 +1,126 @@
+<Window x:Class="ApexDroid.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ApexDroid.Views"
+        Title="ApexDroid — Android Reverse Engineering Suite"
+        Height="780" Width="1200"
+        MinHeight="600" MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgDeepBrush}"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        ResizeMode="CanResizeWithGrip">
+
+  <Window.Resources>
+    <Style x:Key="TitleBarButton" TargetType="Button">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Width" Value="40"/>
+      <Setter Property="Height" Value="30"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Background="{TemplateBinding Background}" Padding="2">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#1A2338"/>
+                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="CloseButton" BasedOn="{StaticResource TitleBarButton}" TargetType="Button">
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="#CC2233"/>
+          <Setter Property="Foreground" Value="White"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+  </Window.Resources>
+
+  <Border BorderBrush="{StaticResource BorderBrush2}" BorderThickness="1" CornerRadius="8">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="42"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="28"/>
+      </Grid.RowDefinitions>
+
+      <!-- Title Bar -->
+      <Border Grid.Row="0" Background="#080C14" CornerRadius="8,8,0,0" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+        <Grid>
+          <StackPanel Orientation="Horizontal" Margin="14,0" VerticalAlignment="Center">
+            <Border Width="8" Height="8" CornerRadius="4" Background="{StaticResource AccentCyanBrush}" Margin="0,0,8,0"/>
+            <TextBlock Text="APEX" Foreground="{StaticResource AccentCyanBrush}" FontSize="15" FontWeight="Black" FontFamily="Consolas"/>
+            <TextBlock Text="DROID" Foreground="{StaticResource TextPrimaryBrush}" FontSize="15" FontWeight="Black" FontFamily="Consolas"/>
+            <TextBlock Text=" v1.0" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" VerticalAlignment="Bottom" Margin="2,0,0,1"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Style="{StaticResource TitleBarButton}" Content="─" Click="MinimizeBtn_Click"/>
+            <Button Style="{StaticResource TitleBarButton}" Content="□" Click="MaximizeBtn_Click"/>
+            <Button Style="{StaticResource CloseButton}" Content="✕" Click="CloseBtn_Click" CornerRadius="0,8,0,0"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Main Content -->
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="180"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="#080C14" BorderBrush="{StaticResource BorderBrush2}" BorderThickness="0,0,1,0">
+          <StackPanel Margin="0,16,0,0">
+            <TextBlock Text="TOOLS" Foreground="{StaticResource TextSecondaryBrush}" FontSize="10" FontWeight="Bold"
+                       FontFamily="Consolas" Margin="16,0,0,10" LetterSpacing="3"/>
+
+            <local:NavButton x:Name="NavDecompile" Icon="⚙" Label="Decompile" Tag="0" Click="NavButton_Click" IsActive="True"/>
+            <local:NavButton x:Name="NavAnalyze" Icon="🔍" Label="Analyze" Tag="1" Click="NavButton_Click"/>
+            <local:NavButton x:Name="NavBuild" Icon="🔨" Label="Build APK" Tag="2" Click="NavButton_Click"/>
+            <local:NavButton x:Name="NavSign" Icon="🔑" Label="Sign APK" Tag="3" Click="NavButton_Click"/>
+
+            <Separator Background="{StaticResource BorderBrush2}" Margin="16,16"/>
+
+            <TextBlock Text="CONFIG" Foreground="{StaticResource TextSecondaryBrush}" FontSize="10" FontWeight="Bold"
+                       FontFamily="Consolas" Margin="16,0,0,10" LetterSpacing="3"/>
+            <local:NavButton x:Name="NavSettings" Icon="⚙" Label="Settings" Tag="4" Click="NavButton_Click"/>
+          </StackPanel>
+        </Border>
+
+        <!-- Page Content -->
+        <Grid Grid.Column="1">
+          <local:DecompilePage x:Name="PageDecompile" Visibility="Visible"/>
+          <local:AnalyzePage x:Name="PageAnalyze" Visibility="Collapsed"/>
+          <local:BuildPage x:Name="PageBuild" Visibility="Collapsed"/>
+          <local:SignPage x:Name="PageSign" Visibility="Collapsed"/>
+          <local:SettingsPage x:Name="PageSettings" Visibility="Collapsed"/>
+        </Grid>
+      </Grid>
+
+      <!-- Status Bar -->
+      <Border Grid.Row="2" Background="#060A10" CornerRadius="0,0,8,8">
+        <Grid Margin="12,0">
+          <TextBlock x:Name="StatusText" Text="Ready — Drop an APK to get started"
+                     Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" FontFamily="Consolas"
+                     VerticalAlignment="Center"/>
+          <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center"
+                     Foreground="{StaticResource TextSecondaryBrush}" FontSize="10" FontFamily="Consolas">
+            <Run Text="ApexDroid"/>
+            <Run Text=" | " Foreground="#1E2D45"/>
+            <Run Text="Android RE Suite"/>
+          </TextBlock>
+        </Grid>
+      </Border>
+    </Grid>
+  </Border>
+</Window>

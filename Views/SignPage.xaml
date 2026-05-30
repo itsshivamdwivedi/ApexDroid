@@ -1,0 +1,89 @@
+<UserControl x:Class="ApexDroid.Views.SignPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BgDeepBrush}">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <Border Grid.Row="0" Background="#080C14" Padding="24,16" BorderBrush="{StaticResource BorderBrush2}" BorderThickness="0,0,0,1">
+      <StackPanel>
+        <TextBlock Text="SIGN APK" Foreground="{StaticResource AccentPurpleBrush}" FontSize="18" FontWeight="Black" FontFamily="Consolas"/>
+        <TextBlock Text="Sign rebuilt APKs using uber-apk-signer" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,4,0,0"/>
+      </StackPanel>
+    </Border>
+
+    <Border Grid.Row="1" Background="{StaticResource BgCardBrush}" Padding="24,14" BorderBrush="{StaticResource BorderBrush2}" BorderThickness="0,0,0,1">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Margin="0,0,24,0">
+          <Label Content="APK TO SIGN" FontWeight="Bold" FontSize="10" LetterSpacing="1" FontFamily="Consolas"/>
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBox x:Name="ApkPathBox" Margin="0,0,6,0"/>
+            <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Content="Browse" Click="BrowseApk_Click" Width="65"/>
+          </Grid>
+          <Label Content="KEYSTORE PATH" FontWeight="Bold" FontSize="10" LetterSpacing="1" FontFamily="Consolas" Margin="0,8,0,0"/>
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBox x:Name="KeystoreBox" Margin="0,0,6,0"/>
+            <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Content="Browse" Click="BrowseKeystore_Click" Width="65"/>
+          </Grid>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Margin="0,0,24,0">
+          <Label Content="KEYSTORE PASSWORD" FontWeight="Bold" FontSize="10" LetterSpacing="1" FontFamily="Consolas"/>
+          <PasswordBox x:Name="KeystorePassBox" Background="#0A0E17" Foreground="{StaticResource TextPrimaryBrush}"
+                       BorderBrush="{StaticResource BorderBrush2}" BorderThickness="1" Padding="8,6" FontFamily="Consolas"/>
+          <Label Content="KEY ALIAS" FontWeight="Bold" FontSize="10" LetterSpacing="1" FontFamily="Consolas" Margin="0,8,0,0"/>
+          <TextBox x:Name="KeyAliasBox"/>
+          <Label Content="KEY PASSWORD" FontWeight="Bold" FontSize="10" LetterSpacing="1" FontFamily="Consolas" Margin="0,8,0,0"/>
+          <PasswordBox x:Name="KeyPassBox" Background="#0A0E17" Foreground="{StaticResource TextPrimaryBrush}"
+                       BorderBrush="{StaticResource BorderBrush2}" BorderThickness="1" Padding="8,6" FontFamily="Consolas"/>
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" VerticalAlignment="Bottom">
+          <Button Width="130" Height="38" Click="Sign_Click" x:Name="SignBtn">
+            <Button.Style>
+              <Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+                <Setter Property="Content" Value="🔑  SIGN APK"/>
+                <Setter Property="Background">
+                  <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                      <GradientStop Color="#8B5CF6" Offset="0"/>
+                      <GradientStop Color="#6633CC" Offset="1"/>
+                    </LinearGradientBrush>
+                  </Setter.Value>
+                </Setter>
+                <Setter Property="Foreground" Value="White"/>
+              </Style>
+            </Button.Style>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="2">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+      <Border Background="#060A10" Padding="12,6" BorderBrush="{StaticResource BorderBrush2}" BorderThickness="0,0,0,1">
+        <TextBlock Text="SIGNING OUTPUT" Foreground="{StaticResource TextSecondaryBrush}" FontSize="10" FontFamily="Consolas" FontWeight="Bold" LetterSpacing="2" VerticalAlignment="Center"/>
+      </Border>
+      <ScrollViewer Grid.Row="1" x:Name="ConsoleScroll" VerticalScrollBarVisibility="Auto" Background="#06080F">
+        <TextBlock x:Name="ConsoleOutput" FontFamily="Consolas" FontSize="12" Foreground="#C0C8D8"
+                   Padding="16" TextWrapping="Wrap" LineHeight="20"
+                   Text="[ApexDroid] Configure uber-apk-signer.jar in Settings before signing."/>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</UserControl>

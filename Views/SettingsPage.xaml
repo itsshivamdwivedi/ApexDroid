@@ -1,0 +1,69 @@
+<UserControl x:Class="ApexDroid.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BgDeepBrush}"
+             Loaded="Page_Loaded">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel MaxWidth="720" Margin="32,24">
+      <TextBlock Text="SETTINGS" Foreground="{StaticResource TextSecondaryBrush}" FontSize="18" FontWeight="Black" FontFamily="Consolas" Margin="0,0,0,24"/>
+
+      <!-- Tool Paths -->
+      <Border Background="{StaticResource BgCardBrush}" BorderBrush="{StaticResource BorderBrush2}" BorderThickness="1" CornerRadius="6" Padding="20,16" Margin="0,0,0,16">
+        <StackPanel>
+          <TextBlock Text="TOOL PATHS" Foreground="{StaticResource AccentCyanBrush}" FontSize="12" FontWeight="Bold" FontFamily="Consolas" Margin="0,0,0,14"/>
+
+          <Label Content="apktool.jar" FontWeight="Bold" FontSize="11" FontFamily="Consolas"/>
+          <Grid Margin="0,2,0,10">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBox x:Name="ApktoolBox" Margin="0,0,6,0" ToolTip="Path to apktool.jar"/>
+            <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Content="Browse" Click="BrowseApktool_Click" Width="70"/>
+          </Grid>
+
+          <Label Content="uber-apk-signer.jar" FontWeight="Bold" FontSize="11" FontFamily="Consolas"/>
+          <Grid Margin="0,2,0,10">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBox x:Name="UberSignerBox" Margin="0,0,6,0" ToolTip="Path to uber-apk-signer.jar"/>
+            <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Content="Browse" Click="BrowseUberSigner_Click" Width="70"/>
+          </Grid>
+
+          <Label Content="java executable" FontWeight="Bold" FontSize="11" FontFamily="Consolas"/>
+          <Grid Margin="0,2,0,4">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBox x:Name="JavaPathBox" Margin="0,0,6,0" ToolTip="Leave as 'java' if it's in your PATH"/>
+            <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Content="Detect" Click="DetectJava_Click" Width="70"/>
+          </Grid>
+          <TextBlock x:Name="JavaStatusLabel" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" FontFamily="Consolas" Margin="0,4,0,0"/>
+        </StackPanel>
+      </Border>
+
+      <!-- Workspace -->
+      <Border Background="{StaticResource BgCardBrush}" BorderBrush="{StaticResource BorderBrush2}" BorderThickness="1" CornerRadius="6" Padding="20,16" Margin="0,0,0,16">
+        <StackPanel>
+          <TextBlock Text="WORKSPACE" Foreground="{StaticResource AccentCyanBrush}" FontSize="12" FontWeight="Bold" FontFamily="Consolas" Margin="0,0,0,14"/>
+          <Label Content="Default workspace directory" FontWeight="Bold" FontSize="11" FontFamily="Consolas"/>
+          <Grid Margin="0,2,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBox x:Name="WorkspaceDirBox" Margin="0,0,6,0"/>
+            <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Content="Browse" Click="BrowseWorkspace_Click" Width="70"/>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- Options -->
+      <Border Background="{StaticResource BgCardBrush}" BorderBrush="{StaticResource BorderBrush2}" BorderThickness="1" CornerRadius="6" Padding="20,16" Margin="0,0,0,16">
+        <StackPanel>
+          <TextBlock Text="OPTIONS" Foreground="{StaticResource AccentCyanBrush}" FontSize="12" FontWeight="Bold" FontFamily="Consolas" Margin="0,0,0,14"/>
+          <CheckBox x:Name="VerboseChk" Content="  Verbose apktool output" Margin="0,0,0,8"/>
+          <CheckBox x:Name="FrameworkChk" Content="  Install framework on decompile"/>
+        </StackPanel>
+      </Border>
+
+      <!-- Save -->
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Style="{StaticResource SecondaryButton}" Content="Reset Defaults" Click="Reset_Click" Margin="0,0,10,0" Width="120" Height="36"/>
+        <Button Style="{StaticResource PrimaryButton}" Content="Save Settings" Click="Save_Click" Width="130" Height="36"/>
+      </StackPanel>
+      <TextBlock x:Name="SaveStatus" HorizontalAlignment="Right" FontSize="11" FontFamily="Consolas" Margin="0,8,0,0"/>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
